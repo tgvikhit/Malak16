@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+    <title>🎂 لملوكتي 💗</title>
+    <link rel="stylesheet" href="style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- ========================================== -->
+    <!-- شاشة التحميل -->
+    <!-- ========================================== -->
+    <div id="loadingScreen" class="screen">
+        <div class="loading-content">
+            <div class="logo-container">
+                <div class="logo-text"> Happy Birthday</div>
+                <div class="logo-sub">💗</div>
+            </div>
+            <div class="password-box">
+                <input type="password" id="passwordInput" placeholder="Enter Password" />
+                <button id="unlockBtn">Open</button>
+            </div>
+            <p id="passwordError" class="error-msg">❌ Wrong Password, Try Again</p>
+        </div>
+        <p class="love-note">💝 بكل حب من عمر لملوكتي 💝</p>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- شاشة البريد -->
+    <!-- ========================================== -->
+    <div id="letterScreen" class="screen hidden">
+        <div class="letter-container">
+            <div class="envelope-icon" id="envelopeIcon">✉️</div>
+            <p class="press-hint">💗 اضغطي على البريد يروحي💗</p>
+            <div class="letter-paper" id="letterPaper">
+                <div class="notebook-lines" id="notebookLines">
+                    <span id="typedMessage"></span>
+                    <span class="cursor-blink">|</span>
+                </div>
+            </div>
+            <button id="startBtn" class="start-btn hidden">▶ Start</button>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- الشاشة الرئيسية -->
+    <!-- ========================================== -->
+    <div id="mainScreen" class="screen hidden">
+        <div class="main-content">
+            <div class="main-title"> Happy Birthday</div>
+            <h2 class="sub-title">Love u so much 💗</h2>
+            <div class="heart-decoration">💗</div>
+
+            <div class="boxes-container">
+                <div class="box-card">
+                    <img src="assets/malak.jpg" alt="malak" />
+                    <p>💕 بحبك</p>
+                </div>
+                <div class="box-card">
+                    <img src="assets/malak2.jpg" alt="malak" />
+                    <p>💗 happy birthday</p>
+                </div>
+                <div class="box-card">
+                    <img src="assets/malak3.jpg" alt="malak" />
+                    <p>🌟 كل سنة وانتي معايا</p>
+                </div>
+                <div class="box-card">
+                    <img src="assets/malak4.jpg" alt="malak" />
+                    <p>💗 ملناش غير بعض</p>
+                </div>
+            </div>
+
+            <div class="days-box">
+                <h3>📅 ايامنا سوا 💗💗</h3>
+                <div class="counter-display" id="counterDisplay">
+                    <div class="counter-item">
+                        <span class="number" id="monthsCount">0</span>
+                        <span class="label">شهر</span>
+                    </div>
+                    <span class="counter-divider">|</span>
+                    <div class="counter-item">
+                        <span class="number" id="daysCount">0</span>
+                        <span class="label">يوم</span>
+                    </div>
+                    <span class="counter-divider">|</span>
+                    <div class="counter-item">
+                        <span class="number" id="hoursCount">0</span>
+                        <span class="label">ساعة</span>
+                    </div>
+                    <span class="counter-divider">|</span>
+                    <div class="counter-item">
+                        <span class="number" id="minutesCount">0</span>
+                        <span class="label">دقيقة</span>
+                    </div>
+                    <span class="counter-divider">|</span>
+                    <div class="counter-item">
+                        <span class="number" id="secondsCount">0</span>
+                        <span class="label">ثانية</span>
+                    </div>
+                </div>
+                <p class="first-day">📆 اول يوم اتكلمنا فيه: <strong>8/5/2026</strong></p>
+            </div>
+
+            <div class="new-page-btn">
+                <button id="openMessageBtn" class="heart-btn">💗 اضغطي هنا يا روحي 💗</button>
+            </div>
+
+            <div class="copyright">
+                <span>© 2026 Mahdawi Studio</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- شاشة الرسالة (الكتابة) -->
+    <!-- ========================================== -->
+    <div id="messageScreen" class="screen hidden">
+        <div class="message-container">
+            <div class="bg-heart">💗</div>
+            <div class="message-paper" id="messagePaper">
+                <div class="message-lines" id="messageLines">
+                    <span id="typedMessage2"></span>
+                    <span class="cursor-blink2">|</span>
+                </div>
+            </div>
+            <button id="smartBtn" class="heart-btn hidden" style="font-size:1.4rem; padding:16px 40px;">اللي بعدووو 😂💗</button>
+        </div>
+    </div>
+
+    <audio id="backgroundMusic" src="assets/song.mp3" loop></audio>
+
+    <script src="script.js"></script>
+
+    <!-- ========================================== -->
+    <!-- 🔄 لو جاي من test.html يروح للشاشة الرئيسية -->
+    <!-- ========================================== -->
+    <script>
+        (function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('go') === 'main') {
+                setTimeout(function() {
+                    // نخفي كل الشاشات
+                    document.getElementById('loadingScreen').classList.add('hidden');
+                    document.getElementById('letterScreen').classList.add('hidden');
+                    document.getElementById('messageScreen').classList.add('hidden');
+                    // نظهر الشاشة الرئيسية
+                    document.getElementById('mainScreen').classList.remove('hidden');
+                    // نشغل العداد
+                    if (typeof startCounter === 'function') {
+                        startCounter();
+                    }
+                    // نشغل الأغنية
+                    if (typeof playBackgroundMusic === 'function') {
+                        playBackgroundMusic();
+                    }
+                }, 200);
+            }
+        })();
+    </script>
+
+</body>
+</html>
